@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naman Chheda | Portfolio – Coder & Athlete</title>
+  <meta name="description" content="Personal portfolio of Naman Chheda – CS student at DJ Sanghvi, state-level cricketer, district-level footballer, and passionate coder.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { DEFAULT: '#0b132b', light: '#1c2541', hover: '#263359' },
+            blue:  { DEFAULT: '#3a86ff', hover: '#2563eb', light: '#60a5fa', glow: 'rgba(58,134,255,0.2)' },
+            green: { pulse: '#10b981' },
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body:    ['Inter',  'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 25px rgba(58,134,255,0.35)',
+            card: '0 10px 40px -10px rgba(0,0,0,0.6)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body bg-navy text-slate-100 overflow-x-hidden">
+
+  <!-- ══════════════ GLOBAL ANIMATED BACKGROUND ══════════════ -->
+  <!-- Full-page canvas: stars + shooting stars + aurora blobs -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- CSS aurora orbs (layered behind everything) -->
+  <div class="aurora-wrap" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Animated grid overlay -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full h-[70px] z-[1000] transition-all duration-300 bg-navy/80 backdrop-blur-md border-b border-white/[0.07]">
+    <div class="max-w-[1100px] h-full mx-auto px-5 flex items-center justify-between">
+
+      <a href="#home" id="nav-logo" class="font-heading text-2xl font-extrabold flex items-center gap-2 text-white opacity-0">
+        <i class="fa-solid fa-code text-blue"></i>
+        <span>Naman<span class="text-blue">.dev</span></span>
+      </a>
+
+      <ul id="nav-menu" class="hidden md:flex gap-8">
+        <li><a href="#about"     class="nav-link">About Me</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#skills"    class="nav-link">Skills</a></li>
+        <li><a href="#projects"  class="nav-link">Projects</a></li>
+        <li><a href="#contact"   class="nav-link">Contact</a></li>
+      </ul>
+
+      <button id="hamburger" class="md:hidden text-2xl text-white cursor-pointer focus:outline-none" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-menu" class="md:hidden fixed top-[70px] right-[-100%] w-64 h-[calc(100vh-70px)] bg-navy-light border-l border-white/[0.08] flex flex-col gap-6 pt-10 px-8 transition-all duration-300 z-50">
+      <a href="#about"     class="mob-link">About Me</a>
+      <a href="#education" class="mob-link">Education</a>
+      <a href="#skills"    class="mob-link">Skills</a>
+      <a href="#projects"  class="mob-link">Projects</a>
+      <a href="#contact"   class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section id="home" class="relative min-h-screen flex items-center pt-[130px] pb-16 overflow-hidden">
+    <div class="max-w-[1100px] mx-auto px-5 grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-center w-full relative z-10">
+
+      <!-- Left content -->
+      <div>
+        <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold text-blue-light border border-blue/40 bg-blue/10 mb-5 opacity-0">
+          <i class="fa-solid fa-wave-square"></i> Welcome to my portfolio
+        </div>
+
+        <h1 id="hero-title" class="font-heading text-[3.4rem] leading-[1.15] font-extrabold mb-3 opacity-0 md:text-5xl text-[2.4rem]">
+          Hi, I'm <span class="hero-gradient-text">Naman Chheda</span>
+        </h1>
+
+        <h2 id="hero-subtitle" class="text-[1.35rem] font-medium text-slate-400 mb-5 opacity-0">
+          Coder &amp; Professional Athlete
+        </h2>
+
+        <p id="hero-desc" class="text-slate-400 text-[1.05rem] leading-relaxed mb-8 max-w-[540px] opacity-0">
+          Combining athletic discipline with technical problem solving. State-level cricketer, district-level footballer, and passionate coder with skills in C, Java, HTML, and AutoCAD.
+        </p>
+
+        <div id="hero-btns" class="flex flex-wrap gap-4 mb-8 opacity-0">
+          <a href="#projects" class="btn-primary-pill">
+            <i class="fa-solid fa-rocket"></i> View Projects
+          </a>
+          <a href="#contact" class="btn-outline-pill">
+            <i class="fa-solid fa-paper-plane"></i> Contact Me
+          </a>
+        </div>
+
+        <div id="hero-social" class="flex gap-4 opacity-0">
+          <a href="https://github.com/namanchheda0704" target="_blank" aria-label="GitHub" class="social-icon-btn">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/naman-chheda-6a89923a8/" target="_blank" aria-label="LinkedIn" class="social-icon-btn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:chhedanaman07@gmail.com" aria-label="Email" class="social-icon-btn">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right – profile card -->
+      <div id="hero-card" class="flex justify-center opacity-0">
+        <div class="profile-card-wrap">
+          <!-- Rotating ring -->
+          <div class="ring-outer"></div>
+          <div class="ring-inner"></div>
+          <!-- Card -->
+          <div class="profile-card-inner">
+            <div class="avatar-circle">
+              <i class="fa-solid fa-medal text-5xl text-white"></i>
+            </div>
+            <p class="font-heading font-bold text-lg text-white mt-4 mb-1">Naman Chheda</p>
+            <p class="text-slate-400 text-sm mb-4">CS Student · Athlete</p>
+            <div class="status-badge">
+              <span class="status-dot"></span>
+              Available for projects
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll cue -->
+  <div class="flex justify-center pb-8 relative z-10">
+    <a href="#about" class="scroll-cue">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </div>
+
+  <!-- ══════════════════ ABOUT ══════════════════ -->
+  <section id="about" class="section-pad relative z-10">
+    <div class="section-bg-glow glow-purple"></div>
+    <div class="max-w-[1100px] mx-auto px-5">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Get To Know Me</span>
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-slate-400 text-[1.05rem] leading-[1.9] mb-5" data-aos="fade-up" data-aos-delay="100">
+          Hello! I am a passionate student, developer, and professional athlete. Beyond technical learning, I compete actively in sports as a <strong class="text-white font-semibold">State-level Cricketer</strong> and a <strong class="text-white font-semibold">District-level Footballer</strong>.
+        </p>
+        <p class="text-slate-400 text-[1.05rem] leading-[1.9] mb-12" data-aos="fade-up" data-aos-delay="200">
+          Competitive sports have instilled in me strong discipline, resilience, leadership, and high-pressure decision-making. I bring this same drive into my coding and design projects in C, Java, HTML, and AutoCAD.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-icon-wrap icon-blue"><i class="fa-solid fa-baseball-bat-ball text-xl"></i></div>
+            <h3 class="font-heading font-bold text-lg text-white mb-2 mt-4">State-Level Cricketer</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Represented at state level, mastering focus, strategic execution, and consistency.</p>
+          </div>
+          <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-icon-wrap icon-violet"><i class="fa-solid fa-futbol text-xl"></i></div>
+            <h3 class="font-heading font-bold text-lg text-white mb-2 mt-4">District-Level Footballer</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Competed in district tournaments demonstrating agility, teamwork, and quick decisions.</p>
+          </div>
+          <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-icon-wrap icon-cyan"><i class="fa-solid fa-laptop-code text-xl"></i></div>
+            <h3 class="font-heading font-bold text-lg text-white mb-2 mt-4">Technical Thinker</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Passionate about building software logic, web layouts, and computer-aided designs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ EDUCATION ══════════════════ -->
+  <section id="education" class="section-pad relative z-10 alt-section">
+    <div class="section-bg-glow glow-blue"></div>
+    <div class="max-w-[1100px] mx-auto px-5">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Academic Journey</span>
+        <h2 class="section-title">Education</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="relative max-w-[800px] mx-auto">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+          <div class="timeline-dot"><i class="fa-solid fa-graduation-cap text-sm"></i></div>
+          <div class="glass-card ml-4">
+            <span class="timeline-date">2025 – Present</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-1">Bachelor of Science in Computer Science</h3>
+            <span class="inst-label"><i class="fa-solid fa-building-columns text-blue text-xs mr-1"></i>DJ Sanghvi College of Engineering</span>
+            <p class="text-slate-400 text-sm leading-relaxed mt-3 mb-4">
+              Focusing on Computer Science fundamentals, web development basics, and software engineering principles.
+            </p>
+            <div class="flex flex-wrap gap-3 text-sm text-blue-light">
+              <span class="edu-chip"><i class="fa-solid fa-check text-xs"></i> Web Technologies</span>
+              <span class="edu-chip"><i class="fa-solid fa-check text-xs"></i> Programming Fundamentals</span>
+              <span class="edu-chip"><i class="fa-solid fa-check text-xs"></i> Database Basics</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+          <div class="timeline-dot"><i class="fa-solid fa-school text-sm"></i></div>
+          <div class="glass-card ml-4">
+            <span class="timeline-date">2024 – 2025</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-1">Sanjay Ghodawat College</h3>
+            <span class="inst-label"><i class="fa-solid fa-building-columns text-blue text-xs mr-1"></i>Central High School</span>
+            <p class="text-slate-400 text-sm leading-relaxed mt-3">
+              Completed senior secondary education with distinction, specialising in Mathematics, Physics, and Computer Science.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SKILLS ══════════════════ -->
+  <section id="skills" class="section-pad relative z-10">
+    <div class="section-bg-glow glow-teal"></div>
+    <div class="max-w-[1100px] mx-auto px-5">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Technical Abilities</span>
+        <h2 class="section-title">My Skills</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="skill-glass-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="skill-hex" style="--hex-color:#60a5fa;">
+            <i class="fa-solid fa-code text-2xl" style="color:#60a5fa;"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mt-5 mb-2">C Programming</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Procedural programming, core algorithms, and problem-solving logic.</p>
+
+        </div>
+
+        <div class="skill-glass-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="skill-hex" style="--hex-color:#f97316;">
+            <i class="fa-brands fa-java text-2xl" style="color:#f97316;"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mt-5 mb-2">Java</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Object-Oriented Programming, classes, methods, and application fundamentals.</p>
+
+        </div>
+
+        <div class="skill-glass-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="skill-hex" style="--hex-color:#e34f26;">
+            <i class="fa-brands fa-html5 text-2xl" style="color:#e34f26;"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mt-5 mb-2">HTML &amp; CSS</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Web page structure, forms, semantic HTML, and visual styling.</p>
+
+        </div>
+
+        <div class="skill-glass-card" data-aos="zoom-in" data-aos-delay="400">
+          <div class="skill-hex" style="--hex-color:#ef4444;">
+            <i class="fa-solid fa-compass-drafting text-2xl" style="color:#ef4444;"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mt-5 mb-2">AutoCAD</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">2D drafting, isometric views, and technical drawings.</p>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PROJECTS ══════════════════ -->
+  <section id="projects" class="section-pad relative z-10 alt-section">
+    <div class="section-bg-glow glow-purple"></div>
+    <div class="max-w-[1100px] mx-auto px-5">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Featured Work</span>
+        <h2 class="section-title">My Projects</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Project 1 -->
+        <div class="project-glass-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-img-wrap" style="background:linear-gradient(135deg,#1c2541 0%,#3a86ff 100%);">
+            <div class="proj-grid-overlay"></div>
+            <div class="proj-icon-circle"><i class="fa-solid fa-mug-hot text-4xl text-white/90"></i></div>
+            <div class="proj-shine"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white mb-2">Central Perk Cafe Website</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              A cozy cafe website inspired by Central Perk, featuring a coffee menu, special drinks, and clean layout built with pure HTML and CSS.
+            </p>
+            <div class="flex gap-3">
+              <a href="#" onclick="alert('Central Perk Cafe Website built using HTML & CSS'); return false;" class="proj-btn-primary">
+                <i class="fa-solid fa-eye"></i> View Live
+              </a>
+              <a href="https://github.com/namanchheda0704/Naman_FrontEnd_UC_Interview" target="_blank" class="proj-btn-outline">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-glass-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-img-wrap" style="background:linear-gradient(135deg,#0f172a 0%,#2563eb 100%);">
+            <div class="proj-grid-overlay"></div>
+            <div class="proj-icon-circle"><i class="fa-solid fa-laptop-code text-4xl text-white/90"></i></div>
+            <div class="proj-shine"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex gap-2 mb-3">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white mb-2">Personal Portfolio Website</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              A modern responsive portfolio site built with HTML, CSS, JS and Tailwind showcasing profile, education, skills, projects, and contact info.
+            </p>
+            <div class="flex gap-3">
+              <a href="#home" class="proj-btn-primary">
+                <i class="fa-solid fa-eye"></i> View Live
+              </a>
+              <a href="https://github.com/namanchheda0704/Naman_Portfolio_ACMTask2026" target="_blank" class="proj-btn-outline">
+                <i class="fa-brands fa-github"></i> Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CONTACT ══════════════════ -->
+  <section id="contact" class="section-pad relative z-10">
+    <div class="section-bg-glow glow-blue"></div>
+    <div class="max-w-[1100px] mx-auto px-5">
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="section-title">Contact Information</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="grid md:grid-cols-[1fr_1.2fr] gap-10 items-start">
+
+        <div data-aos="fade-right" data-aos-delay="100">
+          <h3 class="font-heading text-2xl font-bold text-white mb-3">Get In Touch</h3>
+          <p class="text-slate-400 leading-relaxed mb-8">
+            Feel free to reach out if you have any questions, project proposals, or just want to say hello! I'll get back to you as soon as possible.
+          </p>
+
+          <div class="flex flex-col gap-5">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:chhedanaman07@gmail.com" class="contact-value hover:text-blue transition-colors">chhedanaman07@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919270420070" class="contact-value hover:text-blue transition-colors">+91 9270420070</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="contact-label">Location</span>
+                <p class="contact-value">Mumbai, Maharashtra</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" data-aos="fade-left" data-aos-delay="200">
+          <form id="contact-form" class="space-y-5">
+            <div>
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Naman Chheda" required class="form-input">
+            </div>
+            <div>
+              <label for="email" class="form-label">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="naman@example.com" required class="form-input">
+            </div>
+            <div>
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Portfolio Inquiry" required class="form-input">
+            </div>
+            <div>
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required class="form-input resize-none"></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn-primary-pill w-full justify-center">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+
+          <div id="form-alert" class="hidden mt-5 flex items-center gap-3 px-4 py-3 rounded-lg border border-green-pulse bg-green-pulse/10 text-green-pulse text-sm">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Thank you! Your message has been sent successfully.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="relative z-10 bg-[#050c1c]/80 backdrop-blur-sm border-t border-white/[0.07] py-10 px-5">
+    <div class="max-w-[1100px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <a href="#home" class="font-heading text-xl font-extrabold text-white">Naman<span class="text-blue">.dev</span></a>
+        <p class="text-slate-500 text-sm mt-1">Passionate Coder &amp; Professional Athlete</p>
+      </div>
+      <p class="text-slate-500 text-sm">&copy; 2026 Naman Chheda. Built with HTML, Tailwind &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <a href="#home" id="back-to-top" aria-label="Back to Top" class="back-to-top-btn">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
